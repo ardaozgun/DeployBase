@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="fc:frame" content="vNext" />
+  <meta name="base:app_id" content="[SONRA EKLENECEK]" />
+  <title>Base0km Counter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Base0km</h1>
+      <p class="subtitle">Base ağında sayaç</p>
+    </header>
+
+    <section class="wallet-panel">
+      <p id="wallet-status" class="wallet-status">Cüzdan bağlı değil</p>
+      <button type="button" id="btn-connect" class="btn btn-primary">Cüzdan Bağla</button>
+      <button type="button" id="btn-disconnect" class="btn btn-ghost hidden">Bağlantıyı Kes</button>
+    </section>
+
+    <section class="counter-panel">
+      <p class="counter-label">Sayaç</p>
+      <p id="counter-value" class="counter-value">0</p>
+      <div class="counter-actions">
+        <button type="button" id="btn-minus" class="btn btn-touch" aria-label="Azalt">−</button>
+        <button type="button" id="btn-plus" class="btn btn-touch" aria-label="Artır">+</button>
+      </div>
+      <button type="button" id="btn-reset" class="btn btn-ghost">Sıfırla</button>
+    </section>
+
+    <p class="chain-hint" id="chain-hint">Base Sepolia</p>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

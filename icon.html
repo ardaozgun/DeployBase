@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base0km — Icon Generator</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0a0b0f;
+      color: #f4f4f5;
+      padding: 24px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    canvas {
+      display: block;
+      margin: 16px 0;
+      border: 1px solid #2a2d3a;
+      border-radius: 8px;
+      max-width: 100%;
+      height: auto;
+    }
+    a {
+      display: inline-block;
+      margin: 8px 8px 8px 0;
+      padding: 12px 20px;
+      background: #0052ff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    h1 { font-size: 1.25rem; }
+    p { color: #9ca3af; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Base0km görselleri</h1>
+  <p>İndirdikten sonra dosyaları proje köküne koyun.</p>
+
+  <h2>icon.png (200×200)</h2>
+  <canvas id="icon-canvas" width="200" height="200"></canvas>
+  <a id="icon-download" download="icon.png">Download icon.png</a>
+
+  <h2>preview.png (600×400)</h2>
+  <canvas id="preview-canvas" width="600" height="400"></canvas>
+  <a id="preview-download" download="preview.png">Download preview.png</a>
+
+  <script>
+    function drawIcon(ctx, w, h) {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#0052ff");
+      g.addColorStop(1, "#0a0b0f");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `bold ${Math.round(w * 0.22)}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("0", w / 2, h * 0.42);
+
+      ctx.font = `600 ${Math.round(w * 0.09)}px system-ui, sans-serif`;
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.fillText("km", w / 2, h * 0.58);
+    }
+
+    function drawPreview(ctx, w, h) {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#14161f");
+      g.addColorStop(0.5, "#0052ff");
+      g.addColorStop(1, "#0a0b0f");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 72px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Base0km", w / 2, h * 0.38);
+
+      ctx.font = "28px system-ui, sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      ctx.fillText("Base ağında sayaç", w / 2, h * 0.52);
+
+      ctx.fillStyle = "rgba(255,255,255,0.15)";
+      ctx.beginPath();
+      ctx.roundRect(w * 0.25, h * 0.62, w * 0.5, h * 0.22, 16);
+      ctx.fill();
+
+      ctx.fillStyle = "#0052ff";
+      ctx.font = "bold 48px system-ui, sans-serif";
+      ctx.fillText("42", w / 2, h * 0.74);
+    }
+
+    function setupDownload(canvas, linkId) {
+      const link = document.getElementById(linkId);
+      link.href = canvas.toDataURL("image/png");
+    }
+
+    const iconCanvas = document.getElementById("icon-canvas");
+    const iconCtx = iconCanvas.getContext("2d");
+    drawIcon(iconCtx, 200, 200);
+    setupDownload(iconCanvas, "icon-download");
+
+    const previewCanvas = document.getElementById("preview-canvas");
+    const previewCtx = previewCanvas.getContext("2d");
+    drawPreview(previewCtx, 600, 400);
+    setupDownload(previewCanvas, "preview-download");
+  </script>
+</body>
+</html>
